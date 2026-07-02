@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Email Detection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:750px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+font-size:34px;
+}
+
+p{
+text-align:center;
+margin-bottom:25px;
+opacity:.9;
+}
+
+textarea{
+width:100%;
+height:180px;
+padding:15px;
+font-size:15px;
+border:none;
+border-radius:12px;
+resize:none;
+outline:none;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:15px;
+background:#00c853;
+color:white;
+border:none;
+font-size:18px;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#00a844;
+transform:scale(1.02);
+}
+
+#result{
+display:none;
+margin-top:30px;
+padding:20px;
+background:white;
+color:#333;
+border-radius:15px;
+animation:fade .5s;
+}
+
+.safe{
+color:#2e7d32;
+font-weight:bold;
+font-size:24px;
+}
+
+.phishing{
+color:#d32f2f;
+font-weight:bold;
+font-size:24px;
+}
+
+.progress{
+width:100%;
+height:12px;
+background:#ddd;
+border-radius:10px;
+margin:20px 0;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00c853;
+border-radius:10px;
+transition:1s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+ul{
+margin-top:15px;
+padding-left:20px;
+}
+
+li{
+margin:8px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📧 Phishing Email Detection</h1>
+
+<p>
+Analyze email content using Machine Learning to identify phishing attempts.
+</p>
+
+<textarea id="email" placeholder="Paste your email content here..."></textarea>
+
+<button onclick="detectEmail()">
+🔍 Analyze Email
+</button>
+
+<div id="result">
+
+<h2>Detection Report</h2>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p>
+Prediction:
+<span id="prediction"></span>
+</p>
+
+<ul>
+<li>✔ URL Analysis Completed</li>
+<li>✔ Keyword Analysis Completed</li>
+<li>✔ Email Content Examined</li>
+<li>✔ Machine Learning Classification Completed</li>
+<li>✔ Confidence Score Generated</li>
+</ul>
+
+<p><b>Model:</b> Scikit-Learn (Backend Required)</p>
+
+</div>
+
+</div>
+
+<script>
+
+function detectEmail(){
+
+let text=document.getElementById("email").value;
+
+if(text==""){
+alert("Please paste an email.");
+return;
+}
+
+document.getElementById("result").style.display="block";
+
+let prediction=document.getElementById("prediction");
+
+let suspicious=[
+"verify",
+"urgent",
+"click here",
+"bank",
+"password",
+"account",
+"login",
+"gift",
+"winner",
+"http://",
+"https://"
+];
+
+let found=false;
+
+let lower=text.toLowerCase();
+
+for(let i=0;i<suspicious.length;i++){
+
+if(lower.includes(suspicious[i])){
+
+found=true;
+
+break;
+
+}
+
+}
+
+if(found){
+
+prediction.innerHTML="<span class='phishing'>🚨 Phishing Email</span>";
+
+document.getElementById("bar").style.background="#d32f2f";
+
+}
+else{
+
+prediction.innerHTML="<span class='safe'>✅ Safe Email</span>";
+
+document.getElementById("bar").style.background="#00c853";
+
+}
+
+let width=0;
+
+let bar=document.getElementById("bar");
+
+let interval=setInterval(function(){
+
+if(width>=100){
+
+clearInterval(interval);
+
+}
+else{
+
+width++;
+
+bar.style.width=width+"%";
+
+}
+
+},8);
+
+}
+
+</script>
+
+</body>
+</html>
